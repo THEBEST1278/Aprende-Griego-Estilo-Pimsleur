@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aprende griego de oído</title>
+  <meta name="description" content="Curso de griego gratis, de oído: escucha, recuerda en voz alta, entrena el oído para el acento y los sonidos difíciles, y repasa con repetición espaciada.">
+  <link rel="stylesheet" href="app/style.css?v=2">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#6b4fa0">
+  <link rel="icon" type="image/png" href="app/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+</head>
+<body>
+  <main>
+    <!-- Primera vez -->
+    <section id="setup" class="view" hidden>
+      <header class="brand">
+        <h1>Aprende griego de oído</h1>
+        <p class="brand-he" lang="el">Ελληνικά με το αυτί</p>
+        <p class="muted">Escucha. Recuerda en voz alta. Oye el acento. No hace falta leer.</p>
+      </header>
+      <div class="card">
+        <div id="existing" hidden>
+          <h2>¿Quién está aprendiendo?</h2>
+          <div id="profileList" class="stack-buttons"></div>
+          <p class="divider-label">o agrega un estudiante nuevo</p>
+        </div>
+        <label class="field">Tu nombre
+          <input id="nameInput" type="text" autocomplete="given-name" maxlength="30">
+        </label>
+        <p>En griego, como en español, las palabras que describen a una persona cambian: un hombre dice <span lang="el">είμαι κουρασμένος</span>, estoy cansado, y una mujer <span lang="el">είμαι κουρασμένη</span>, estoy cansada. Escoge la voz con la que quieres responder, la de Nikos o la de Maria, y aprendes esas formas. Vas a oír las dos de todas formas.</p>
+        <fieldset class="field partner" hidden>
+          <legend>¿Con quién vas a hablar más?</legend>
+          <label class="check"><input type="radio" name="partner" value="male" checked> Con un hombre</label>
+          <label class="check"><input type="radio" name="partner" value="female"> Con una mujer</label>
+        </fieldset>
+        <p>¿Qué voz dice tus respuestas?</p>
+        <div class="row">
+          <button class="big" data-gender="male">Nikos (voz de hombre)</button>
+          <button class="big" data-gender="female">Maria (voz de mujer)</button>
+        </div>
+        <p class="muted small">No necesitas contraseña. Tu nombre es solo para saludarte; tu progreso se guarda solo.</p>
+        <details id="haveLink" class="small">
+          <summary>¿Ya estás aprendiendo en otro dispositivo?</summary>
+          <p>Escribe el nombre que va al final de tu enlace personal (está en Más › Sin conexión y sincronizar › Tu enlace, por ejemplo <i>dana-k3f9</i>), o pega el enlace completo. Tu progreso viene con él.</p>
+          <div class="row">
+            <input id="linkName" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="nombre-de-tu-enlace" aria-label="El nombre de tu enlace personal">
+            <button id="openLink">Abrir</button>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Palabras: tarjetas de audio con repaso espaciado -->
+    <section id="words" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Palabras">
+        <button role="tab" data-pane="learn">Aprender</button>
+        <button role="tab" data-pane="roots">Familias</button>
+        <button role="tab" data-pane="progress">Progreso</button>
+      </nav>
+      <div class="pane" data-pane="roots" role="tabpanel" hidden>
+        <p class="eyebrow">Palabras · cómo el griego arma palabras</p>
+        <h1 class="next-title">Familias de palabras</h1>
+        <p class="small">El griego arma palabras con una raíz y piezas alrededor, y el español tiene miles de las mismas piezas. <span lang="el">φωνή</span> es una voz: <span lang="el">τηλέφωνο</span>, una voz de lejos, es un teléfono, y <span lang="el">συμφωνώ</span>, voces juntas, es estoy de acuerdo. Aprende la raíz y adivinas la palabra. Toca una palabra para oírla. Si es de una familia, también lo ves al tocarla en el texto que se ilumina.</p>
+        <div id="rootList" class="root-list"></div>
+      </div>
+      <div class="pane" data-pane="learn" role="tabpanel">
+        <p class="eyebrow"><button id="whoName" class="link who" title="Cambiar de estudiante" aria-label="Cambiar de estudiante"></button> · racha de <span id="statStreak">0</span> días</p>
+        <h1 class="next-title" id="nextUp"></h1>
+        <div class="stats">
+          <div><b id="statDue">0</b><span>repasos</span></div>
+          <div><b id="statNew">0</b><span>nuevas</span></div>
+          <div><b id="statLearned">0</b><span>aprendidas</span></div>
+        </div>
+        <button id="start" class="primary start">▶&nbsp; Empezar</button>
+        <div class="row split">
+          <button id="startReview">Solo repaso</button>
+          <button id="startNew">Solo palabras nuevas</button>
+        </div>
+        <p id="estimate" class="muted small center"></p>
+        <div id="today" class="card today">
+          <div class="today-head">
+            <h2 class="card-title">Hoy</h2>
+            <button id="openGuide" class="link" type="button">Cómo usar esta app</button>
+          </div>
+          <ol id="todaySteps" class="today-steps"></ol>
+        </div>
+        <!-- The course as an Anki deck: shown until hidden on this device. -->
+        <div id="ankiNudge" class="card anki-nudge">
+          <p class="small"><b>Repaso extra con Anki.</b> Todo este curso también es un mazo de <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Anki</a>, con el mismo audio: más práctica en tu teléfono o computadora, junto con las lecciones de aquí. <a href="https://github.com/THEBEST1278/aprende-griego-estilo-pimsleur/releases/download/anki/Aprende-griego-de-oido.apkg">Descargar el mazo</a> <span class="muted">(33 MB)</span></p>
+          <button id="ankiNudgeHide" class="link" type="button" aria-label="Ocultar">✕</button>
+        </div>
+        <script>
+          (() => {
+            const k = 'ankiNudge:aprende-griego-estilo-pimsleur', el = document.getElementById('ankiNudge');
+            try { if (localStorage.getItem(k)) el.hidden = true; } catch {}
+            document.getElementById('ankiNudgeHide').onclick = () => { el.hidden = true; try { localStorage.setItem(k, '1'); } catch {} };
+          })();
+        </script>
+        <button id="statusChip" class="chip" type="button"></button>
+        <p id="voiceInfo" class="muted small"></p>
+        <p id="offlineNudge" class="muted small center" hidden><span id="offlineNudgeText"></span> <button id="offlineNudgeBtn" class="link">Descargar para usar sin conexión</button></p>
+
+        <h2 class="card-title section-title">Todas las palabras</h2>
+        <div id="wordsHome">
+          <div id="vocabPanel">
+            <input id="vocabSearch" type="search" placeholder="Buscar palabras" aria-label="Buscar palabras">
+            <div class="row tight">
+              <label class="check"><input id="vocabLearned" type="checkbox"> Solo aprendidas</label>
+              <label class="check"><input id="vocabRom" type="checkbox"> Guía</label>
+            </div>
+            <div id="vocabList"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pane" data-pane="progress" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">Práctica</h2>
+          <div id="activity" class="activity"></div>
+          <p id="totals" class="muted small"></p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Unidades</h2>
+          <p class="legend small"><i class="mastered"></i> dominadas <i class="known"></i> sabidas <i class="learning"></i> aprendiendo · ✓ conversación hecha</p>
+          <div id="units"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conversar: lecciones al estilo Pimsleur -->
+    <section id="talk" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Lecciones por nivel">
+        <button role="tab" data-pane="A1">A1 · Principiante</button>
+        <button role="tab" data-pane="A2">A2 · Elemental</button>
+      </nav>
+      <p class="eyebrow">Conversar · <span id="statTalk">0</span> lecciones hechas</p>
+      <h1 class="next-title" id="talkNext"></h1>
+      <p id="talkScene" class="muted"></p>
+      <button id="startTalk" class="primary start">▶&nbsp; Empezar la lección</button>
+      <p id="talkEstimate" class="muted small center"></p>
+
+      <div class="pane" data-pane="A1" role="tabpanel"><div id="lessonListA1"></div></div>
+      <div class="pane" data-pane="A2" role="tabpanel" hidden><div id="lessonListA2"></div></div>
+    </section>
+
+    <!-- Canción -->
+    <section id="song" class="view" hidden>
+      <h1>Canciones</h1>
+      <p class="muted small">Aprende una canción frase por frase: sus palabras clave, cada frase armada desde el final, luego "¿qué sigue?", y luego toda la canción hablada. Después, cántala. Son un canto del acento escrito para este curso, dos rimas infantiles tradicionales (<span lang="el">Φεγγαράκι μου λαμπρό</span> y <span lang="el">Περνά, περνά η μέλισσα</span>), y el himno de Pascua, <span lang="el">Χριστός ανέστη</span>, que cualquiera puede cantar.</p>
+      <label class="check"><input id="songRom" type="checkbox" checked> Mostrar guía y significado</label>
+      <p id="songIntro" class="muted small" hidden>Todavía no hay canciones.</p>
+      <div id="songList"></div>
+    </section>
+
+    <!-- Letras: el alfabeto griego, con tarjetas y repaso espaciado -->
+    <section id="letters" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Letras">
+        <button role="tab" data-pane="learn">Aprender</button>
+        <button role="tab" data-pane="sounds">Sonidos</button>
+        <button role="tab" data-pane="tones">Acento</button>
+        <button role="tab" data-pane="read">Leer</button>
+        <button role="tab" data-pane="progress">Progreso</button>
+      </nav>
+      <div class="pane" data-pane="learn" role="tabpanel">
+        <p class="eyebrow">Letras · el alfabeto griego</p>
+        <h1 class="next-title" id="lettersNext"></h1>
+        <div class="stats">
+          <div><b id="statLettersDue">0</b><span>repasos</span></div>
+          <div><b id="statLettersNew">0</b><span>nuevas</span></div>
+          <div><b id="statLettersLearned">0</b><span>aprendidas</span></div>
+        </div>
+        <button id="startLetters" class="primary start">▶&nbsp; Empezar</button>
+        <div class="row split">
+          <button id="startLettersReview">Solo repaso</button>
+          <button id="startLettersNew">Solo letras nuevas</button>
+        </div>
+        <p id="lettersEstimate" class="muted small center"></p>
+        <p class="muted small">Ya conoces la mitad del <b>alfabeto griego</b>, de las matemáticas y del español. Tiene 24 letras. Ocho se ven y suenan como las nuestras (Α Ε Ζ Ι Κ Μ Ο Τ), seis son <b>falsas amigas</b> (Β es v, Η es i, la minúscula ν es n aunque parece v, Ρ es r, Υ es i, Χ es una jota), y diez son nuevas, como Δ (dh), Θ (la z de España) y Ψ (ps). Luego vienen las parejas que hacen un solo sonido: <span lang="el">αι</span> es e, <span lang="el">ου</span> es u, <span lang="el">μπ</span> es b, <span lang="el">ντ</span> es d. Con eso puedes leer cualquier palabra en voz alta, porque el griego se dice como se escribe, y el acento te muestra la sílaba fuerte. Dos tarjetas por letra: <i>¿Cómo se dice?</i> para leer, <i>¿Cuál letra es?</i> para escribir. Activa <b>Auto</b> para escuchar sin usar las manos. <b>Acento</b> enseña la sílaba fuerte y las palabras que solo cambian en eso, y <b>Leer</b> te da frases que ya sabes de oído, en letras griegas, para leerlas en voz alta. También hay una <a href="printables/alphabet.html">tabla del alfabeto para imprimir</a>.</p>
+
+        <h2 class="card-title section-title">Todas las letras</h2>
+        <div id="lettersHome">
+          <div id="letterPanel">
+            <div id="letterList"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Sonidos: tarjetas rápidas para el sonido de cada letra -->
+      <div class="pane" data-pane="sounds" role="tabpanel" hidden>
+        <p class="eyebrow">Letras · el sonido de cada una</p>
+        <h1 class="next-title">Los sonidos de las letras</h1>
+        <button id="startSounds" class="primary start">▶&nbsp; Empezar</button>
+        <p id="soundStats" class="muted small center"></p>
+        <p class="muted small">Sale una letra. Di cómo suena, y toca la tarjeta para voltearla: ves el sonido, lo oyes en una palabra, y te calificas <b>Otra vez</b> o <b>Lo tengo</b>. Cada ronda trae unas pocas nuevas y más de las que fallaste. La letra resalta en cada palabra (la <span lang="el">θ</span> en <span lang="el">θάλασσα</span>) y se ilumina cuando se dice: tócala para oírla otra vez. Abajo están todas: toca una fila para oírla, o <b>Practicar</b> para repasar un grupo.</p>
+        <h2 class="card-title section-title">Todos los sonidos</h2>
+        <div id="soundList"></div>
+      </div>
+      <!-- Acento: dónde cae la sílaba fuerte, la tabla, las palabras que solo cambian en el acento y los sonidos que cambian -->
+      <div class="pane" data-pane="tones" role="tabpanel" hidden>
+        <p class="eyebrow">Letras · la sílaba fuerte</p>
+        <h1 class="next-title">El acento</h1>
+        <p class="small">Cada palabra griega de dos sílabas o más tiene una sílaba <b>fuerte</b>, más larga y más clara, igual que en español, y siempre es una de las últimas tres. La ortografía griega ayuda: la marca siempre con un acento, <span lang="el">καλημέρα</span>, así que nunca tienes que adivinar. Importa, porque puede ser lo único que cambia entre dos palabras: <span lang="el">πότε</span> es cuándo, <span lang="el">ποτέ</span> es nunca. Aquí la sílaba fuerte va en negritas y más arriba, y cada lugar, contado desde el final, tiene un color:</p>
+        <ol class="small tone-key">
+          <li class="tc-3"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 13 L2 13 L5 3 L8 13 L22 13"/></svg><b>La antepenúltima.</b> <span class="muted"><span lang="el">θάλασσα</span> <i>THÁ-la-sa</i>, el mar; <span lang="el">εισιτήριο</span> <i>i-si-TÍ-ri-o</i>, un boleto.</span></li>
+          <li class="tc-2"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 13 L9 13 L12 3 L15 13 L22 13"/></svg><b>La penúltima.</b> <span class="muted"><span lang="el">χώρα</span> <i>JÓ-ra</i>, un país; <span lang="el">καλησπέρα</span> <i>ka-li-SPÉ-ra</i>, buenas noches.</span></li>
+          <li class="tc-1"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 13 L16 13 L19 3 L22 13 L22 13"/></svg><b>La última.</b> <span class="muted"><span lang="el">νερό</span> <i>ne-RÓ</i>, agua; <span lang="el">ευχαριστώ</span> <i>ef-ja-ri-STÓ</i>, gracias.</span></li>
+        </ol>
+        <p class="small">Las vocales son las nuestras: a, e, i, o, u, cortas y claras, con acento o sin él. Es una gran ventaja de hablar español: dilas igual que siempre, y haz más larga solo la sílaba fuerte.</p>
+        <button id="startReadTone" class="primary start" hidden>▶&nbsp; Practicar</button>
+        <p id="readToneStats" class="muted small center" hidden></p>
+        <h2 class="card-title section-title">La tabla del acento</h2>
+        <p class="muted small">Palabras de dos, tres y cuatro sílabas, con el acento en cada lugar. Toca una palabra para oírla y ver sus sílabas.</p>
+        <div id="toneChart" class="tone-chart"></div>
+        <div id="toneDetail" class="card tone-detail" hidden></div>
+        <h2 class="card-title section-title">Solo cambia el acento</h2>
+        <div id="toneSets"></div>
+        <h2 class="card-title section-title">Sonidos que cambian</h2>
+        <p class="muted small">El griego se dice como se escribe, cuando conoces unas costumbres: seis maneras de escribir la i, la γ que es y antes de e o i, αυ y ευ, la b, la d y la g fuertes escritas con dos letras, la s que zumba, y la y rápida. Las grabaciones lo hacen todo: escúchalas.</p>
+        <div id="toneChanges"></div>
+      </div>
+      <!-- Leer: frases que ya sabe de oído, en griego -->
+      <div class="pane" data-pane="read" role="tabpanel" hidden>
+        <p class="eyebrow">Letras · leer lo que ya sabes decir</p>
+        <h1 class="next-title" id="readNext"></h1>
+        <div class="stats">
+          <div><b id="statReadDue">0</b><span>repasos</span></div>
+          <div><b id="statReadNew">0</b><span>para leer</span></div>
+          <div><b id="statReadDone">0</b><span>leyendo</span></div>
+        </div>
+        <button id="startRead" class="primary start">▶&nbsp; Empezar</button>
+        <p id="readEstimate" class="muted small center"></p>
+        <p class="muted small">Ves una frase que ya aprendiste de oído, escrita solo en letras griegas y sin la guía. Léela en voz alta, y luego elige qué significa: la app revisa tu respuesta, pone la frase y la ilumina palabra por palabra. Primero las frases más cortas. Lo que lees bien vuelve en unos días, luego en semanas; lo que fallas vuelve mañana.</p>
+      </div>
+      <div class="pane" data-pane="progress" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">Letras</h2>
+          <p id="letterTotals" class="muted small"></p>
+          <p class="legend small"><i class="mastered"></i> dominadas <i class="known"></i> sabidas <i class="learning"></i> aprendiendo</p>
+          <div id="letterUnits"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Escuchar: entrenar el oído, la app revisa -->
+    <section id="ear" class="view" hidden>
+      <p class="eyebrow">Escuchar · la app revisa cada respuesta</p>
+      <h1>Entrena el oído</h1>
+      <!-- Queda para el motor, nunca se muestra -->
+      <div class="card" hidden>
+        <div id="earGenderStats" class="drill-stats"></div>
+        <button id="startEarGender" class="primary wide-btn"></button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Oye el acento</h2>
+        <p class="small">Suena una palabra, en una de las dos voces, y la ves sin su acento. ¿Qué sílaba es la fuerte? Luego ves sus sílabas, con la fuerte más arriba, y la oyes otra vez. Algunas palabras tienen los mismos sonidos y solo cambian en el acento: <span lang="el">πότε</span>, cuándo, y <span lang="el">ποτέ</span>, nunca.</p>
+        <div id="earToneStats" class="drill-stats"></div>
+        <button id="startEarTone" class="primary wide-btn">▶&nbsp; Empezar · 20 preguntas</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Sonidos difíciles</h2>
+        <p class="small">Pares que al oído hispano le suenan casi iguales: <span lang="el">θ</span> o <span lang="el">δ</span> (<span lang="el">θέμα</span>, un tema; <span lang="el">δέμα</span>, un paquete), <span lang="el">δ</span> o <span lang="el">ντ</span> (<span lang="el">δίνω</span>, doy; <span lang="el">ντύνω</span>, visto a alguien), <span lang="el">χ</span> o <span lang="el">κ</span> (<span lang="el">χάνω</span>, pierdo; <span lang="el">κάνω</span>, hago), <span lang="el">γ</span> o <span lang="el">χ</span>, <span lang="el">β</span> o <span lang="el">μπ</span>, y <span lang="el">ρ</span> o <span lang="el">λ</span>. ¿Cuál oíste?</p>
+        <div id="earSoundStats" class="drill-stats"></div>
+        <button id="startEarSound" class="primary wide-btn">▶&nbsp; Empezar · 20 preguntas</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Frases nuevas</h2>
+        <p class="small">Frases que nunca has oído, hechas con palabras que ya sabes. Escucha y elige qué significan. No están en las lecciones, así que tienes que entenderlas, no recordarlas.</p>
+        <p id="sentenceStats" class="muted small"></p>
+        <button id="startSentences" class="primary wide-btn">▶&nbsp; Empezar · 10 frases</button>
+      </div>
+    </section>
+
+    <!-- Más: ajustes, sin conexión y sincronizar, ayuda -->
+    <section id="more" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Más">
+        <button role="tab" data-pane="settings">Ajustes</button>
+        <button role="tab" data-pane="sync">Sin conexión y sincronizar</button>
+        <button role="tab" data-pane="help">Ayuda</button>
+      </nav>
+      <div class="pane" data-pane="settings" role="tabpanel">
+        <div class="card">
+          <h2 class="card-title">Ajustes</h2>
+          <label class="field">Mis respuestas con la voz de
+            <select id="setGender"><option value="male">Nikos</option><option value="female">Maria</option></select>
+          </label>
+          <label class="field" hidden>Le hablo a
+            <select id="setPartner"><option value="male">Un hombre</option><option value="female">Una mujer</option></select>
+          </label>
+          <label class="field">Voz en griego para las palabras
+            <select id="setVoice">
+              <option value="male">Solo Nikos</option>
+              <option value="female">Solo Maria</option>
+              <option value="both">Las dos: cada frase en las dos voces</option>
+            </select>
+          </label>
+          <label class="check"><input id="setNative" type="checkbox"> Poner las grabaciones de un hablante nativo cuando las haya <span id="nativeCount" class="muted small"></span></label>
+          <label class="field">Velocidad del griego <output id="rateVal"></output>
+            <input id="setRate" type="range" min="0.5" max="1.2" step="0.05">
+          </label>
+          <label class="field">Pausa para pensar <output id="pauseVal"></output>
+            <input id="setPause" type="range" min="2" max="10" step="1">
+          </label>
+          <label class="check"><input id="setMic" type="checkbox"> Revisar mi respuesta con el micrófono <span id="micNote" class="muted small"></span></label>
+          <label class="check"><input id="setHands" type="checkbox"> Modo auto para palabras: marcar todo bien y seguir</label>
+          <label class="check"><input id="setFollow" type="checkbox"> Seguir el texto: mostrar el griego y la guía mientras se dicen, palabra por palabra</label>
+          <label class="check"><input id="setPeek" type="checkbox"> Mostrar el guía durante las sesiones</label>
+          <div class="row">
+            <button id="testVoice">Probar la voz</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Estudiante</h2>
+          <div class="row">
+            <button id="importBtn">Restaurar desde un archivo</button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="row">
+            <button id="switchUser" class="ghost">Cambiar de estudiante</button>
+            <button id="reset" class="ghost danger">Borrar el progreso</button>
+          </div>
+        </div>
+      </div>
+      <div class="pane" data-pane="sync" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">Este dispositivo</h2>
+          <div class="row">
+            <button id="installBtn" class="primary" hidden>Instalar la app</button>
+            <button id="offlineBtn" hidden>Descargar para usar sin conexión</button>
+          </div>
+          <p id="offlineStatus" class="muted small"></p>
+          <p id="installHint" class="muted small" hidden>Para instalarla, abre el menú del navegador (⋮) y elige <b>Instalar app</b> o <b>Agregar a la pantalla de inicio</b>.</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Tu enlace</h2>
+          <p class="small">Abre tu enlace personal en cualquier dispositivo para ser tú ahí. Tu progreso se sincroniza en vivo entre todos, sin configurar nada.</p>
+          <p class="my-link"><a id="myLink" target="_blank" rel="noopener"></a></p>
+          <div class="row">
+            <button id="copyLink">Copiar</button>
+            <button id="qrLink">Ver código QR</button>
+            <button id="syncBtn">Sincronizar ahora</button>
+          </div>
+          <div id="myQR" class="qr" hidden></div>
+          <p id="syncStatus" class="muted small"></p>
+        </div>
+        <details class="card">
+          <summary class="card-title">Archivo de copia</summary>
+          <p class="small">Tu progreso ya está sincronizado. Un archivo es una copia de reserva, o una manera de pasar el progreso a otro nombre.</p>
+          <div class="row">
+            <button id="exportBtn">Hacer copia ahora</button>
+          </div>
+          <div id="backupHelp" class="small" hidden>
+            <p><b>Se guardó <span id="backupFile"></span></b> en tus Descargas.</p>
+          </div>
+        </details>
+      </div>
+      <div class="pane" data-pane="help" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">Cómo usar esta app</h2>
+          <p class="small">Cada día toca <b>Empezar</b> en Palabras (unos 15 minutos). Después de cada unidad, haz su lección de <b>Conversar</b>. Desde la segunda semana agrega cinco minutos de <b>Letras</b>. Usa <b>Escuchar</b> cuando tengas minutos libres. La tarjeta <b>Hoy</b> en Palabras siempre dice qué sigue.</p>
+          <button id="openGuide2" type="button">Ver la guía corta</button>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Mazo de Anki</h2>
+          <p class="small">¿Quieres repasar más entre lecciones? Todas las frases, líneas de conversación, frases nuevas, familias de palabras y sonidos de este curso también son un mazo de <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Anki</a>, con un submazo para cada unidad y las mismas grabaciones. Cada frase tiene dos tarjetas: de español a griego y de griego a español. Si descargas un mazo más nuevo, al importarlo se actualizan tus tarjetas y conservas tu progreso.</p>
+          <p class="small"><a href="https://github.com/THEBEST1278/aprende-griego-estilo-pimsleur/releases/download/anki/Aprende-griego-de-oido.apkg">Descargar el mazo de Anki</a> (unos 33 MB)</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Cómo funciona</h2>
+          <p class="small"><b>Palabras</b> son tarjetas de audio con repaso espaciado. Cada frase tiene dos tarjetas: <i>¿Qué significa?</i> entrena el oído, <i>¿Cómo se dice…?</i> entrena la boca. Cada tarjeta vuelve justo antes de que la olvides. Califícala Otra vez, Bien o Fácil; <b>Auto</b> esconde los botones, marca todo bien y sigue. <b>Ya lo sé</b> salta una frase por una semana. <b>Aprender</b> junto a una unidad de la lista la empieza ahora (y el Empezar de cada día sigue con ella); <b>Repetir</b> vuelve a pasar una unidad terminada como práctica, sin cambiar cuándo vuelven sus palabras.</p>
+          <p class="small"><b>Letras</b> enseña el alfabeto griego y las parejas de letras que hacen un solo sonido. <b>Letras › Acento</b> muestra dónde cae la sílaba fuerte, las palabras que solo cambian en eso, y las pocas costumbres de la ortografía griega. <b>Letras › Sonidos</b> son tarjetas rápidas de las letras. <b>Letras › Leer</b> te da frases que ya sabes de oído, en letras griegas, para leerlas en voz alta.</p>
+          <p class="small"><b>Escuchar</b> es práctica que la app revisa por ti. <i>Oye el acento</i> entrena el oído para la sílaba fuerte. <i>Sonidos difíciles</i> pone una de dos palabras que cambian en un solo sonido: <span lang="el">θ</span> o <span lang="el">δ</span>, <span lang="el">χ</span> o <span lang="el">κ</span>, <span lang="el">γ</span> o <span lang="el">χ</span>. <i>Frases nuevas</i> pone una frase que nunca has oído, hecha con palabras que sabes, y te pregunta qué significa.</p>
+          <p class="small"><b>Palabras › Familias</b> junta las palabras que comparten una raíz: <span lang="el">φίλος</span>, un amigo, en <span lang="el">φιλί</span> (un beso) y <span lang="el">φιλοσοφία</span> (amor a la sabiduría); <span lang="el">οδός</span>, un camino, en <span lang="el">είσοδος</span> (una entrada) y <span lang="el">έξοδος</span> (una salida).</p>
+          <p class="small"><b>Canciones</b> enseña una canción frase por frase, de oído. Sus palabras clave también entran en Palabras.</p>
+          <p class="small"><b>Conversar</b> es una lección al estilo Pimsleur para cada unidad, de 20 a 30 minutos, sin botones:</p>
+          <ol class="small">
+            <li><b>La conversación</b> entre Nikos y Maria, a velocidad normal. Solo escucha.</li>
+            <li><b>Frase por frase, desde el final.</b> Cada frase se explica y se arma desde su último pedazo hacia atrás, para que el ritmo y el acento salgan bien.</li>
+            <li><b>Adelántate.</b> Se te pide decir una frase o su significado antes de oír la respuesta. Usa la pausa.</li>
+            <li><b>Recuerdo espaciado.</b> Las frases vuelven cada vez más espaciadas durante la lección, y unas de la lección anterior vuelven al principio de la siguiente.</li>
+            <li><b>La conversación otra vez</b>, a velocidad normal. Fíjate cuánto más entiendes.</li>
+          </ol>
+          <h3 class="card-title" style="margin-top:12px">Aprender griego rápido</h3>
+          <ul class="small">
+            <li><b>Aprende cada palabra con su acento.</b> La ortografía lo muestra, y la guía también. Con el acento en otro lado, de verdad no te entienden.</li>
+            <li><b>Aprovecha tu español.</b> Las cinco vocales son las nuestras, la r también, la χ es nuestra jota y la θ es la z de España. Lo nuevo son la ζ, que zumba, la β, que es una v con los dientes, y las consonantes juntas del principio, como en <span lang="el">ψωμί</span>, pan.</li>
+            <li><b>Ya sabes miles de palabras.</b> Teléfono, problema, música, farmacia, historia: son griegas. Escúchalas en griego y fíjate dónde cae el acento.</li>
+            <li><b>El final del verbo dice quién.</b> <span lang="el">έχω</span>, tengo; <span lang="el">έχεις</span>, tienes; <span lang="el">έχουμε</span>, tenemos. Como en español, el yo y el tú casi siempre sobran. No estudies tablas al principio: aprende frases enteras, y los finales llegan de oído.</li>
+            <li><b>Dos palabras engañan:</b> <span lang="el">ναι</span> (ne) es sí, y <span lang="el">όχι</span> (ó-ji) es no.</li>
+            <li><b>Siempre en voz alta.</b> Susurrar o pensar la respuesta no entrena la boca.</li>
+            <li><b>Primero el oído.</b> Entender va primero; por eso la tarjeta del significado viene antes que la de hablar. Haz <i>Oye el acento</i> y <i>Sonidos difíciles</i> unos minutos cada día.</li>
+            <li><b>15 minutos cada día</b> valen más que 2 horas el domingo. Cuida tu racha.</li>
+            <li><b>Úsalo de inmediato.</b> Di las frases de hoy a alguien que hable griego, a un amigo, o a ti mismo en el espejo.</li>
+          </ul>
+          <h3 class="card-title" style="margin-top:12px">Las voces</h3>
+          <p class="small">Las voces son las voces de computadora en griego de Microsoft, Nestoras (aquí Nikos) y Athina (Maria). Son claras y naturales, pero no son personas, y de vez en cuando dicen raro una palabra. Las grabaciones de un hablante nativo las reemplazan frase por frase conforme llegan: activa <b>Poner las grabaciones de un hablante nativo</b> en Ajustes. El narrador habla con la voz en español de tu dispositivo.</p>
+          <p class="muted small">Teclas: <kbd>1</kbd> Otra vez · <kbd>2</kbd> Bien · <kbd>3</kbd> Fácil · <kbd>N</kbd> siguiente · <kbd>K</kbd> ya lo sé · <kbd>A</kbd> auto · <kbd>V</kbd> voz · <kbd>R</kbd> repetir · <kbd>Espacio</kbd> pausa · <kbd>Esc</kbd> terminar</p>
+        </div>
+        <p class="center small muted"><span id="appVersion"></span> · <button id="checkUpdate" class="link">Buscar actualizaciones</button> <span id="updateStatus"></span></p>
+      </div>
+    </section>
+
+    <!-- Sesión (para Palabras y Conversar) -->
+    <section id="session" class="view" hidden>
+      <div class="session-bar">
+        <button id="stop" class="icon" aria-label="Terminar la sesión" title="Terminar la sesión (Esc)">✕</button>
+        <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+        <button id="autoBtn" class="icon wide" title="Auto: marcar todo bien y seguir (A)" aria-pressed="false">Auto</button>
+        <button id="voiceBtn" class="icon wide" title="Cambiar de voz (V)">Voz</button>
+        <button id="pause" class="icon" aria-label="Pausa" title="Pausa (Espacio)">⏸</button>
+      </div>
+      <p id="unit" class="muted small center"></p>
+      <div class="stage">
+        <div id="orb" data-stage="listen" aria-live="polite">
+          <span class="icon" aria-hidden="true"></span>
+          <span id="orbLabel">Escucha</span>
+        </div>
+        <div id="glyph" class="glyph" data-stage="listen" hidden>
+          <span id="glyphText" class="char" lang="el"></span>
+          <span id="glyphLabel" class="label">Escucha</span>
+        </div>
+        <p id="prompt" class="prompt follow"></p>
+        <div id="lyric" class="lyric follow" hidden>
+          <p id="lyricTh" class="lyric-th" lang="el"></p>
+          <p id="lyricRom" class="lyric-rom"></p>
+        </div>
+        <p id="peek" class="peek"></p>
+        <p id="readText" class="read-text" lang="el" hidden></p>
+        <div id="reveal" class="reveal" hidden></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div id="choices" class="choices" hidden></div>
+        <p class="links">
+          <button id="knowLink" class="link">Ya lo sé</button>
+          <button id="replay" class="link">Repetir</button>
+          <button id="nextLink" class="link">Siguiente ▸</button>
+        </p>
+        <p id="count" class="muted small center"></p>
+      </div>
+      <div id="grades" class="bottombar grades" hidden>
+        <button data-grade="again">Otra vez</button>
+        <button data-grade="good" class="primary">Bien</button>
+        <button data-grade="easy">Fácil</button>
+      </div>
+      <details id="sessionWordsBox" class="card">
+        <summary id="sessionWordsTitle">Lista de palabras</summary>
+        <div id="sessionWords"></div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Tarjeta de una letra de la lista, en grande, con sus detalles -->
+  <div id="letterCard" class="sheet follow" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="cardName">
+      <button id="cardClose" class="icon sheet-close" aria-label="Cerrar">✕</button>
+      <div class="card-glyph-wrap"><span id="cardGlyph" class="card-glyph" lang="el"></span></div>
+      <p id="cardName" class="card-name"></p>
+      <p id="cardDesc" class="muted"></p>
+      <p id="cardExample" class="card-example" hidden></p>
+      <div id="cardTones" class="card-tones" hidden></div>
+      <div class="row">
+        <button id="cardPrev" class="icon" aria-label="Letra anterior">‹</button>
+        <button id="cardPlay" class="primary grow">▶&nbsp; Reproducir</button>
+        <button id="cardNext" class="icon" aria-label="Letra siguiente">›</button>
+      </div>
+    </div>
+  </div>
+
+  <nav id="tabbar" class="tabbar" hidden>
+    <button data-tab="words"><span aria-hidden="true">≡</span>Palabras</button>
+    <button data-tab="talk"><span aria-hidden="true">❝</span>Conversar</button>
+    <button data-tab="ear"><span aria-hidden="true">∿</span>Escuchar</button>
+    <button data-tab="song"><span aria-hidden="true">♪</span>Canciones</button>
+    <button data-tab="letters"><span aria-hidden="true" class="tab-tone">Ω</span>Letras</button>
+    <button data-tab="more"><span aria-hidden="true">⋯</span>Más</button>
+  </nav>
+  <div id="guide" class="sheet" hidden>
+    <div class="sheet-card guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <button id="guideClose" class="icon sheet-close" aria-label="Cerrar">✕</button>
+      <p class="eyebrow">Cómo usar esta app</p>
+      <h2 id="guideTitle">Quince minutos al día, en voz alta</h2>
+      <ol class="guide-steps">
+        <li><b>Cada día: Palabras.</b> Toca <b>Empezar</b>. Oyes una frase, la dices en voz alta, y calificas cómo te fue. Cada frase vuelve justo antes de que la olvides. Unos 15 minutos.</li>
+        <li><b>Después de cada unidad: Conversar.</b> Cuando aprendes las palabras de una unidad, su lección las pone en una conversación real. De 20 a 30 minutos, sin botones: buena para caminar o manejar.</li>
+        <li><b>Desde la segunda semana: las letras.</b> Cinco minutos al día de la pestaña <b>Letras</b>, para leer el griego, y de <b>Escuchar › Oye el acento</b> y <b>Sonidos difíciles</b>, para que tu oído atrape la sílaba fuerte y los sonidos que el español no tiene.</li>
+        <li><b>Cuando tengas minutos libres: Escuchar.</b> Práctica rápida que la app revisa por ti.</li>
+      </ol>
+      <p class="small">Es todo lo que necesitas. Familias, Progreso y Ajustes están ahí cuando tengas curiosidad. La tarjeta <b>Hoy</b> en Palabras siempre dice qué hacer.</p>
+      <p class="small muted">Di todo en voz alta, aunque no estés seguro. Equivocarse es como se aprende.</p>
+      <button id="guideDone" class="primary wide-btn">Entendido</button>
+    </div>
+  </div>
+
+  <div id="wordCard" class="word-card" role="dialog" aria-label="Sobre esta palabra" hidden>
+    <button id="wordCardClose" class="icon wc-close" aria-label="Cerrar">✕</button>
+    <div id="wordCardBody"></div>
+  </div>
+  <script src="app/lang.js?v=2"></script>
+  <script src="app/course.js?v=2"></script>
+  <script src="app/dialogues.js?v=2"></script>
+  <script src="app/songs.js?v=2"></script>
+  <script src="app/letters.js?v=2"></script>
+  <script src="app/audio-manifest.js?v=2"></script>
+  <script src="app/audio-timing.js?v=2"></script>
+  <script src="app/audio-fixed.js?v=2"></script>
+  <script src="app/native-audio.js?v=2"></script>
+  <script src="app/etymology.js?v=2"></script>
+  <script src="app/lexicon.js?v=2"></script>
+  <script src="app/tones.js?v=2"></script>
+  <script src="app/drills.js?v=2"></script>
+  <script src="app/app.js?v=2"></script>
+</body>
+</html>

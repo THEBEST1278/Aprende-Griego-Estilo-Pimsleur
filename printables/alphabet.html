@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabla del alfabeto griego</title>
+  <style>
+    /* A printable chart, made from app/letters.js so it always matches the app. One page per part. */
+    :root { --ink: #121a2b; --muted: #55607a; --line: #d5dcea; --blue: #6b4fa0; --stone: #0b7285; --paper: #ffffff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.6rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    h2 { font-size: 1.15rem; margin: 28px 0 10px; border-bottom: 2px solid var(--blue); padding-bottom: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .cell { border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 8px; text-align: center; break-inside: avoid; }
+    .glyph { font-size: 2.6rem; line-height: 1.1; font-weight: 700; color: var(--blue); }
+    .false .glyph, .pair .glyph { color: var(--stone); }
+    .name { font-weight: 600; margin-top: 2px; }
+    .sound { color: var(--muted); font-size: .85rem; }
+    .ex { font-size: .85rem; margin-top: 4px; }
+    .ex span[lang] { font-weight: 600; }
+    .tip { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
+    .print { font: inherit; border: 1px solid var(--blue); color: var(--blue); background: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    footer { color: var(--muted); font-size: .8rem; margin-top: 32px; }
+    @media print {
+      main { padding: 0; max-width: none; }
+      .print, .back { display: none; }
+      h2 { break-after: avoid; }
+      section { break-before: page; }
+      section:first-of-type { break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← Volver a la app</a></p>
+    <h1>El alfabeto griego</h1>
+    <p class="sub">Las 24 letras, mayúscula y minúscula, con su sonido y una palabra que las usa, y luego las parejas de letras que hacen un solo sonido. El acento es parte de la ortografía griega y marca la sílaba fuerte. Las falsas amigas (en azul) parecen letras nuestras pero son otros sonidos.</p>
+    <div id="chart"></div>
+    <footer>Aprende griego de oído · CC BY-SA 4.0</footer>
+  </main>
+  <script src="../app/lang.js"></script>
+  <script src="../app/letters.js"></script>
+  <script>
+    const parts = [
+      { title: 'Igual que en español', keys: /^same$/, tip: 'Se ven y suenan casi como en español. Solo la Ζ es distinta: una s que zumba. La iota minúscula no lleva punto.' },
+      { title: 'Falsas amigas', keys: /^false$/, tip: 'Parecen letras nuestras pero son otros sonidos: Β es v, Η es i, Ρ es r, Υ es i, Χ es una jota, y la minúscula ν es n, no v. Apréndelas primero, son las que confunden.' },
+      { title: 'Formas nuevas', keys: /^(new1|new2)$/, tip: 'Muchas las conoces de las matemáticas. Γ es la g suave de agua, y una y antes de e o i; Δ es la d suave de cada, Θ la z de España. Σ tiene dos minúsculas: ς va solo al final de una palabra. Ω suena igual que Ο.' },
+      { title: 'Dos letras, un sonido', keys: /^(vowels|pairs)$/, tip: 'αι es e, ει y οι son i, ου es u. αυ y ευ son av y ev, o af y ef antes de k, p, t, s, f, th y j. μπ, ντ y γκ son la b, la d y la g fuertes, porque β, δ y γ son otros sonidos.' },
+    ];
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const chart = document.getElementById('chart');
+    for (const part of parts) {
+      const sec = el('section');
+      sec.append(el('h2', null, part.title));
+      const grid = el('div', 'grid');
+      for (const g of window.LETTERS.groups.filter(g => part.keys.test(g.key))) {
+        for (const it of g.items) {
+          const c = el('div', 'cell ' + it.kind);
+          const glyph = el('div', 'glyph', it.th); glyph.lang = 'el';
+          const nm = el('div', 'name', it.sound);
+          c.append(glyph, nm);
+          if (it.example) {
+            const ex = el('div', 'ex');
+            const he = el('span', null, it.example.th); he.lang = 'el';
+            ex.append(he, ` ${window.LANG.romanize(it.example.th)}, ${it.example.en}`);
+            c.append(ex);
+          }
+          grid.append(c);
+        }
+      }
+      sec.append(grid, el('p', 'tip', part.tip));
+      chart.append(sec);
+    }
+  </script>
+</body>
+</html>
