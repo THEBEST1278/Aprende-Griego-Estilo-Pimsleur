@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aprende griego de oído</title>
   <meta name="description" content="Curso de griego gratis, de oído: escucha, recuerda en voz alta, entrena el oído para el acento y los sonidos difíciles, y repasa con repetición espaciada.">
-  <link rel="stylesheet" href="app/style.css?v=4">
+  <link rel="stylesheet" href="app/style.css?v=5">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#6b4fa0">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -233,6 +233,11 @@
         <button id="startRead" class="primary start">▶&nbsp; Empezar</button>
         <p id="readEstimate" class="muted small center"></p>
         <p class="muted small">Ves una frase que ya aprendiste de oído, escrita solo en letras griegas y sin la guía. Léela en voz alta, y luego elige qué significa: la app revisa tu respuesta, pone la frase y la ilumina palabra por palabra. Primero las frases más cortas. Lo que lees bien vuelve en unos días, luego en semanas; lo que fallas vuelve mañana.</p>
+        <div id="textsBox" class="card" hidden>
+          <h2 class="card-title">Textos cortos</h2>
+          <p class="small">Letreros, mensajes y un cuento con palabras del curso. Lee uno y responde tres preguntas; al final lo ves con su significado y puedes oírlo entero.</p>
+          <div id="textList"></div>
+        </div>
       </div>
       <div class="pane" data-pane="progress" role="tabpanel" hidden>
         <div class="card">
@@ -516,19 +521,20 @@
     <button id="wordCardClose" class="icon wc-close" aria-label="Cerrar">✕</button>
     <div id="wordCardBody"></div>
   </div>
-  <script src="app/lang.js?v=4"></script>
-  <script src="app/course.js?v=4"></script>
-  <script src="app/dialogues.js?v=4"></script>
-  <script src="app/songs.js?v=4"></script>
-  <script src="app/letters.js?v=4"></script>
-  <script src="app/audio-manifest.js?v=4"></script>
-  <script src="app/audio-timing.js?v=4"></script>
-  <script src="app/audio-fixed.js?v=4"></script>
-  <script src="app/native-audio.js?v=4"></script>
-  <script src="app/etymology.js?v=4"></script>
-  <script src="app/lexicon.js?v=4"></script>
-  <script src="app/tones.js?v=4"></script>
-  <script src="app/drills.js?v=4"></script>
-  <script src="app/app.js?v=4"></script>
+  <script src="app/lang.js?v=5"></script>
+  <script src="app/course.js?v=5"></script>
+  <script src="app/dialogues.js?v=5"></script>
+  <script src="app/songs.js?v=5"></script>
+  <script src="app/letters.js?v=5"></script>
+  <script src="app/audio-manifest.js?v=5"></script>
+  <script src="app/audio-timing.js?v=5"></script>
+  <script src="app/audio-fixed.js?v=5"></script>
+  <script src="app/native-audio.js?v=5"></script>
+  <script src="app/etymology.js?v=5"></script>
+  <script src="app/lexicon.js?v=5"></script>
+  <script src="app/tones.js?v=5"></script>
+  <script src="app/drills.js?v=5"></script>
+  <script src="app/texts.js?v=5"></script>
+  <script src="app/app.js?v=5"></script>
 </body>
 </html>

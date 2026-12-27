@@ -976,3 +976,19 @@ return {
   "Μαδρίτη": L("Madrid", ["madrid"]),
 };
 })();
+
+// Words of the short texts (texts.js).
+Object.assign(window.LEXICON, {
+  "ανοιχτά": { en: "abierto", match: ["abierto"] },
+  "κλειστά": { en: "cerrado", match: ["cerrado"] },
+  "χρειαζόμαστε": { en: "necesitamos", match: ["necesitamos"] },
+  "αυγά": { en: "huevos", match: ["huevos"] },
+  "αγοράσεις": { en: "(no) compres", match: ["compres"] },
+  "γι": { en: "por (γι' αυτό: por eso)", match: ["por"] },
+  "γι'": { en: "por (γι' αυτό: por eso)", match: [] },
+  "λέει": { en: "dice", match: ["dice"] },
+  "πιες": { en: "toma, bebe", match: ["toma"] },
+  "κοιμήσου": { en: "duerme", match: ["duerme"] },
+  "πας": { en: "(no) vayas; vas", match: ["vayas"] },
+  "ανησυχούσε": { en: "estaba preocupado, preocupada", match: ["preocupada"] },
+});

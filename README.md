@@ -64,6 +64,7 @@ app/lexicon.js          el significado de cada palabra, para la tarjeta de la pa
 app/letters.js          el alfabeto, para la pestaña Letras
 app/tones.js            la página Acento, y los pares de Sonidos difíciles
 app/drills.js           frases nuevas para Escuchar › Frases nuevas
+app/texts.js            short texts to read, with questions (Letters › Read)
 app/etymology.js        de qué está hecha cada palabra, y las familias
 app/songs.js            las canciones
 app/app.js              el motor (del curso de tailandés), en español

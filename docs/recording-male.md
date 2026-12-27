@@ -1,6 +1,6 @@
 # Phrases to record: male voice
 
-For a man: these are the forms a man says. 0 of 1660 recorded so far.
+For a man: these are the forms a man says. 0 of 1675 recorded so far.
 
 How to record: a quiet room, phone about a hand's width from your mouth, normal everyday speed. Say each phrase once, the way you would in real life. Leave about half a second of silence before and after.
 
@@ -1855,3 +1855,23 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `c14405196b` | τσάντα | tsánda | example for τσ: una bolsa |  |
 | `1c39465f4f` | ταυ ζήτα | taf zíta | name of τζ (letter) |  |
 | `63edf6fa81` | τζατζίκι | dzadzíki | example for τζ: tzatziki |  |
+
+## Short texts
+
+| File name | Griego | Guía | Significado | Recorded |
+|---|---|---|---|---|
+| `2ed60f61e4` | ανοιχτά | anijtá | Letreros en la calle: Abierto |  |
+| `2ead560bb1` | σήμερα κλειστά | símera klistá | Letreros en la calle: Cerrado hoy |  |
+| `2932ae8127` | τουαλέτα | tualéta | Letreros en la calle: Baño |  |
+| `78d57dda6a` | φαρμακείο | farmakío | Letreros en la calle: Farmacia |  |
+| `88a4b83359` | γεια σου! συγγνώμη που άργησα. | ya su! sighnómi pu áryisa. | Un amigo que llega tarde: ¡Hola! Perdón, voy tarde. |  |
+| `f2fa5b66c7` | βρέχει πολύ. | vréji polí. | Un amigo que llega tarde: Está lloviendo mucho. |  |
+| `1ac4035c87` | είμαι στο λεωφορείο. | íme sto leoforío. | Un amigo que llega tarde: Estoy en el autobús. |  |
+| `dd041ae6d7` | σε δέκα λεπτά είμαι στο καφέ. | se dhéka leptá íme sto kafé. | Un amigo que llega tarde: Llego al café en diez minutos. |  |
+| `6c244020e0` | πεινάω πολύ! τα λέμε! | pináo polí! ta léme! | Un amigo que llega tarde: ¡Tengo mucha hambre! ¡Nos vemos pronto! |  |
+| `988648e9d3` | μια μέρα η Ελένη πήγε στην αγορά. | mia méra i Eléni píye stin aghorá. | La billetera perdida: Un día, Eleni fue al mercado. |  |
+| `e36c310d94` | ξαφνικά είπε: "πού είναι το πορτοφόλι μου;" | ksafniká ípe: "pu íne to portofóli mu?" | La billetera perdida: De repente dijo: «¿Dónde está mi billetera?». |  |
+| `3aed2813f0` | ανησυχούσε πολύ. | anisijúse polí. | La billetera perdida: Estaba muy preocupada. |  |
+| `be03720d87` | ένας άντρας είπε: "είναι δικό σας το πορτοφόλι;" | énas ándras ípe: "íne dhikó sas to portofóli?" | La billetera perdida: Un hombre dijo: «¿Esta es tu billetera?». |  |
+| `84c4482a62` | "ναι! ευχαριστώ!" είπε η Ελένη. | "ne! efjaristó!" ípe i Eléni. | La billetera perdida: «¡Sí! ¡Gracias!», dijo Eleni. |  |
+| `e3dc498ddd` | στο τέλος ήταν χαρούμενη. "δόξα τω Θεώ!" | sto télos ítan jarúmeni. "dhóksa to Theó!" | La billetera perdida: Al final estaba feliz. «¡Gracias a Dios!». |  |
