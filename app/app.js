@@ -612,7 +612,7 @@
     const hereText = [...new Set(here)].join(' … ');
     if (hereText && hereText.toLowerCase() !== meaning.toLowerCase() && !meaning.toLowerCase().split(/[;,]\s*/).includes(hereText.toLowerCase())) {
       const h = el('p', 'wc-here');
-      h.append(el('span', 'wc-label-inline', 'Here: '), el('span', null, `“${hereText}”`));
+      h.append(el('span', 'wc-label-inline', 'Aquí: '), el('span', null, `“${hereText}”`));
       body.append(h);
     }
     if (lex?.note) body.append(el('p', 'wc-note wc-usage', lex.note));
@@ -1274,7 +1274,7 @@
         text.append(name, r);
         const dot = document.createElement('span');
         dot.className = `dot ${strength(it.id)}`;
-        dot.title = strength(it.id);
+        dot.title = STRENGTH_NAMES[strength(it.id)];
         row.append(play, glyph, text, dot);
         det.appendChild(row);
       }
@@ -2176,7 +2176,7 @@
         }
         const dot = document.createElement('span');
         dot.className = `dot ${strength(it.id)}`;
-        dot.title = strength(it.id);
+        dot.title = STRENGTH_NAMES[strength(it.id)];
         row.append(play, text, dot);
         det.appendChild(row);
       } };
@@ -2196,6 +2196,7 @@
   }
 
   // Strength of a phrase, from its review interval.
+  const STRENGTH_NAMES = { new: 'nueva', learning: 'aprendiendo', known: 'sabida', mastered: 'dominada' };
   function strength(id) {
     const cards = [store.items[id], store.items[id + '~r']].filter(Boolean);
     if (!cards.length) return 'new';
@@ -2638,7 +2639,7 @@
     S.voice = v; save();
     const label = VOICE_NAMES[v];
     $('voiceBtn').textContent = { male: `♂ ${LANG.speakers.male}`, female: `♀ ${LANG.speakers.female}`, both: '♂♀ Las dos' }[v];
-    $('voiceBtn').setAttribute('aria-label', `Voice: ${label}`);
+    $('voiceBtn').setAttribute('aria-label', `Voz: ${label}`);
     $('setVoice').value = v;
   }
   $('voiceBtn').onclick = () => setVoice(VOICE_ORDER[(VOICE_ORDER.indexOf(S.voice) + 1) % VOICE_ORDER.length]);
@@ -2948,7 +2949,7 @@
       t0 = Date.now();
       save();
       const last = k === trials.length - 1;
-      await step(async () => { nextButton(last ? 'Finish ▸' : 'Siguiente ▸'); await answer(trials[k], res); await waitNext(last ? 'Finish ▸' : 'Siguiente ▸'); });
+      await step(async () => { nextButton(last ? 'Terminar ▸' : 'Siguiente ▸'); await answer(trials[k], res); await waitNext(last ? 'Terminar ▸' : 'Siguiente ▸'); });
     }
     return right;
   }
@@ -3758,7 +3759,7 @@
       let done = null;
       try { done = sessionStorage.getItem('aprende-griego-updated-to'); } catch {}
       if (done === String(v) && !manual) return; // reloaded for it already: don't loop
-      say('Updating…');
+      say('Actualizando…');
       const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
       await reg?.update().catch(() => {});
       if (inSession) return; // a lesson was started meanwhile: next time
@@ -3769,7 +3770,7 @@
   checkForUpdate();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForUpdate(); });
   if ($('checkUpdate')) {
-    $('appVersion').textContent = `Version ${APP_V}`;
+    $('appVersion').textContent = `Versión ${APP_V}`;
     $('checkUpdate').onclick = () => checkForUpdate(true);
   }
   renderOffline();
